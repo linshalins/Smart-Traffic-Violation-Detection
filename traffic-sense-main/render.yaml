@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: traffic-sense-api
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: AI_WORKER_MODE
+        value: embedded
+      - key: WORKER_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@trafficsense.gov
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGIN
+        value: https://traffic-sense-frontend.onrender.com
+      - key: STORAGE_BACKEND
+        value: local
+      - key: FRAME_STRIDE
+        value: "3"
+      - key: MAX_VIDEO_MB
+        value: "50"
+      - key: MAX_VIDEO_SECONDS
+        value: "90"
